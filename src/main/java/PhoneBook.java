@@ -1,11 +1,9 @@
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class PhoneBook {
 
-    Map<String, String> mapPhoneBook = new HashMap<>();
+    TreeMap<String, String> mapPhoneBook = new TreeMap<>();
     public int add(String name, String phoneNumber) {
         if (mapPhoneBook.containsKey(name)) {
             throw new IllegalArgumentException("Имена не могут повторяться");
@@ -34,7 +32,8 @@ public class PhoneBook {
         return "Такого имени нет";
     }
 
-    public List<String> printAllNames() {
-        return null;
+    public Set<String> printAllNames() {
+        System.out.println(mapPhoneBook.keySet());
+        return mapPhoneBook.keySet();
     }
 }

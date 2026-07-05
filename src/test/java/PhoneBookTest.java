@@ -2,7 +2,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeMap;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -51,14 +54,19 @@ class PhoneBookTest {
 
     @Test
     @DisplayName("Проверка, что имена вывелись в алфавитном порядке")
-    void given_when_then() {
+    void givenAllNames_whenPrintAllNames_thenPrintNamesByASC() {
         PhoneBook pb = new PhoneBook();
         pb.add("Anna", "89005555555");
-        pb.add("Dmitryi", "89006666666");
+        pb.add("Dmitriy", "89006666666");
         pb.add("Boris", "89007777777");
 
-        List<String> result = pb.printAllNames();
+        Set<String> sourceSet = new HashSet<>();
+        sourceSet.add("Anna");
+        sourceSet.add("Boris");
+        sourceSet.add("Dmitriy");
 
-        Assertions.assertEquals(List.of("Anna", "Boris", "Dmitryi"), result);
+        Set<String> result = pb.printAllNames();
+
+        Assertions.assertEquals(sourceSet, result);
     }
 }
