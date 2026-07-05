@@ -2,6 +2,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,5 +47,18 @@ class PhoneBookTest {
         pb.add("Kate", "88004444444");
         String result = pb.findByName("Kate");
         Assertions.assertEquals(result, "88004444444");
+    }
+
+    @Test
+    @DisplayName("Проверка, что имена вывелись в алфавитном порядке")
+    void given_when_then() {
+        PhoneBook pb = new PhoneBook();
+        pb.add("Anna", "89005555555");
+        pb.add("Dmitryi", "89006666666");
+        pb.add("Boris", "89007777777");
+
+        List<String> result = pb.printAllNames();
+
+        Assertions.assertEquals(List.of("Anna", "Boris", "Dmitryi"), result);
     }
 }

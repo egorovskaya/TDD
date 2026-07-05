@@ -33,4 +33,8 @@ public class PhoneBook {
         }
         return "Такого имени нет";
     }
+
+    public List<String> printAllNames() {
+        return null;
+    }
 }
