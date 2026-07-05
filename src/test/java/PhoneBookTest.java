@@ -1,5 +1,31 @@
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PhoneBookTest {
+    @Test
+    @DisplayName("Проверка, что метод возвращает количество контактов после добавления")
+    void givenNames_whenAdd_thenReturnNumberOfNames() {
+        PhoneBook pb = new PhoneBook();
+        int count = pb.add("Galina", "89607320156");
+        int count2 = pb.add("Mary", "89001112233");
+        Assertions.assertEquals(count + 1, count2);
+    }
 
+    @Test
+    @DisplayName("Проверка, что не будут добавляться повторяющиеся имена")
+    void givenDuplicate_whenPutIntoMap_thenThrowIllegalArgumentException() {
+        PhoneBook pb = new PhoneBook();
+
+        assertThatThrownBy(() -> {
+            int count = pb.add("Petya", "88001111111");
+            int count2 = pb.add("Petya", "88002222222");
+        })
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Имена не могут повторяться");
+    }
 }
