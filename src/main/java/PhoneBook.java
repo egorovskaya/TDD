@@ -26,4 +26,8 @@ public class PhoneBook {
         }
         return "Такого номера нет";
     }
+
+    public String findByName(String name) {
+        return null;
+    }
 }

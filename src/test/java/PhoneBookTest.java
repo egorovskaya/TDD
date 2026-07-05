@@ -37,4 +37,13 @@ class PhoneBookTest {
         String result = pb.findByNumber("88003333333");
         Assertions.assertEquals(result, "Vasya");
     }
+
+    @Test
+    @DisplayName("Проверка, что номер телефона найден")
+    void givenName_whenFindByName_thenReturnCorrectPhoneNumber() {
+        PhoneBook pb = new PhoneBook();
+        pb.add("Kate", "88004444444");
+        String result = pb.findByName("Kate");
+        Assertions.assertEquals(result, "88004444444");
+    }
 }
