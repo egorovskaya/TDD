@@ -28,4 +28,13 @@ class PhoneBookTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Имена не могут повторяться");
     }
+
+    @Test
+    @DisplayName("Проверка, что имя найдено")
+    void givenPhoneNumber_whenFindByNumber_thenReturnCorrectName() {
+        PhoneBook pb = new PhoneBook();
+        int count = pb.add("Vasya", "88003333333");
+        String result = pb.findByNumber("88003333333");
+        Assertions.assertEquals(result, "Vasya");
+    }
 }

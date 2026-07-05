@@ -12,4 +12,8 @@ public class PhoneBook {
         }
         return mapPhoneBook.size();
     }
+
+    public String findByNumber(String name) {
+        return null;
+    }
 }
