@@ -28,6 +28,9 @@ public class PhoneBook {
     }
 
     public String findByName(String name) {
-        return null;
+        if (mapPhoneBook.get(name) != null) {
+            return mapPhoneBook.get(name);
+        }
+        return "Такого имени нет";
     }
 }
